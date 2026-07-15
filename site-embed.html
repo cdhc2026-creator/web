@@ -1,0 +1,479 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Site Embed</title>
+<style>
+  :root{
+    --nav-bg:#111111;
+    --nav-text:#f2f2f2;
+    --nav-text-hover:#ffffff;
+    --accent:#c0392b;
+    --footer-bg:#eeeeee;
+    --footer-heading:#222222;
+    --footer-text:#555555;
+    --link-color:#7a1f1f;
+    --body-bg:#e9e9e9;
+  }
+  *{box-sizing:border-box;}
+  body{
+    margin:0;
+    font-family:Arial, Helvetica, sans-serif;
+    background:var(--body-bg);
+    color:#333;
+  }
+
+  /* ===== NAVBAR ===== */
+  .navbar{
+    background:var(--nav-bg);
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    padding:14px 24px;
+    flex-wrap:wrap;
+  }
+  .navbar .brand{
+    color:var(--nav-text);
+    font-size:18px;
+  }
+  .navbar .menu{
+    display:flex;
+    align-items:center;
+    gap:22px;
+    list-style:none;
+    margin:0;
+    padding:0;
+    flex-wrap:wrap;
+  }
+  .navbar .menu > li{
+    position:relative;
+  }
+  .navbar .menu > li > a{
+    color:var(--nav-text);
+    text-decoration:none;
+    font-size:14px;
+    padding:6px 2px;
+    display:inline-block;
+    cursor:pointer;
+  }
+  .navbar .menu > li > a:hover,
+  .navbar .menu > li.active > a{
+    color:var(--nav-text-hover);
+    border-bottom:2px solid var(--accent);
+  }
+  .navbar .menu .caret{
+    font-size:10px;
+    margin-left:4px;
+  }
+  .dropdown{
+    display:none;
+    position:absolute;
+    top:100%;
+    left:0;
+    background:#1c1c1c;
+    min-width:170px;
+    padding:6px 0;
+    z-index:50;
+    box-shadow:0 6px 14px rgba(0,0,0,.3);
+  }
+  .navbar .menu > li:hover .dropdown{
+    display:block;
+  }
+  .dropdown a{
+    display:block;
+    padding:8px 16px;
+    color:#eaeaea;
+    text-decoration:none;
+    font-size:13px;
+    white-space:nowrap;
+  }
+  .dropdown a:hover{
+    background:var(--accent);
+    color:#fff;
+  }
+
+  /* ===== CAROUSEL ===== */
+  .carousel-wrap{
+    max-width:812px;
+    margin:24px auto 0 auto;
+    padding:0 16px;
+  }
+  .carousel{
+    position:relative;
+    overflow:hidden;
+    background:#000;
+  }
+  .carousel-track{
+    display:flex;
+    transition:transform .5s ease;
+  }
+  .carousel-slide{
+    min-width:100%;
+    position:relative;
+  }
+  .carousel-slide img{
+    width:100%;
+    display:block;
+    max-height:390px;
+    object-fit:cover;
+  }
+  .carousel-caption{
+    text-align:center;
+    font-size:13px;
+    color:#444;
+    margin-top:8px;
+  }
+  .carousel-dots{
+    display:flex;
+    justify-content:center;
+    gap:8px;
+    margin:10px 0 6px 0;
+  }
+  .carousel-dots button{
+    width:9px;
+    height:9px;
+    border-radius:50%;
+    border:none;
+    background:#bbb;
+    cursor:pointer;
+    padding:0;
+  }
+  .carousel-dots button.active{
+    background:var(--accent);
+  }
+  .carousel-arrow{
+    position:absolute;
+    top:50%;
+    transform:translateY(-50%);
+    background:rgba(0,0,0,.35);
+    color:#fff;
+    border:none;
+    width:34px;
+    height:34px;
+    border-radius:50%;
+    cursor:pointer;
+    font-size:16px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+  }
+  .carousel-arrow.prev{left:10px;}
+  .carousel-arrow.next{right:10px;}
+
+  /* ===== SPACER ===== */
+  .content-spacer{
+    background:#fff;
+    height:60px;
+    max-width:100%;
+  }
+
+  /* ===== FOOTER ===== */
+  .footer{
+    background:var(--footer-bg);
+    padding:40px 60px;
+    display:grid;
+    grid-template-columns:repeat(4, 1fr);
+    gap:30px;
+    border-top:1px solid #ddd;
+  }
+  .footer h3{
+    font-size:14px;
+    color:var(--footer-heading);
+    margin:0 0 14px 0;
+    padding-bottom:10px;
+    border-bottom:1px solid #ccc;
+  }
+  .footer p{
+    font-size:13px;
+    color:var(--footer-text);
+    margin:4px 0;
+    line-height:1.5;
+  }
+  .footer a{
+    color:var(--link-color);
+    text-decoration:underline;
+    font-size:13px;
+    display:block;
+    margin:4px 0;
+  }
+  .footer .connect-logo{
+    display:block;
+    margin-bottom:12px;
+    max-width:150px;
+  }
+  .footer .badge{
+    display:inline-block;
+    background:#2fae8f;
+    color:#fff;
+    text-decoration:none;
+    padding:10px 16px;
+    border-radius:4px;
+    font-size:13px;
+    font-weight:bold;
+  }
+  @media (max-width:800px){
+    .footer{grid-template-columns:repeat(2,1fr);}
+  }
+  @media (max-width:500px){
+    .footer{grid-template-columns:1fr; padding:24px;}
+    .navbar{flex-direction:column; align-items:flex-start; gap:10px;}
+  }
+</style>
+</head>
+<body>
+
+<nav class="navbar">
+  <div class="brand" id="brandText"></div>
+  <ul class="menu" id="menuList"></ul>
+</nav>
+
+<div class="carousel-wrap">
+  <div class="carousel">
+    <div class="carousel-track" id="carouselTrack"></div>
+    <button class="carousel-arrow prev" id="prevBtn">&#10094;</button>
+    <button class="carousel-arrow next" id="nextBtn">&#10095;</button>
+  </div>
+  <div class="carousel-caption" id="carouselCaption"></div>
+  <div class="carousel-dots" id="carouselDots"></div>
+</div>
+
+<div class="content-spacer"></div>
+
+<footer class="footer" id="footerColumns"></footer>
+
+<script>
+/* =========================================================================
+   ZONA EDIT (SILAKAN UBAH DI SINI SAJA)
+   -------------------------------------------------------------------------
+   Semua teks, menu, gambar, dan link tampilan diatur lewat objek SITE_CONFIG
+   di bawah ini. Anda tidak perlu menyentuh kode HTML/CSS/JS lain di atas
+   maupun di bawah untuk mengganti isi tampilan (menu navbar, foto slider,
+   ataupun kolom footer). Cukup ubah nilai di dalam SITE_CONFIG, lalu simpan
+   ulang file ini / upload ulang ke hosting embed Anda.
+   ========================================================================= */
+
+const SITE_CONFIG = {
+
+  // Nama/brand yang tampil di kiri navbar
+  brand: "Dr. Gang He's Research Group",
+
+  // Menu navigasi. "dropdown" opsional (array of {label, url}); kosongkan [] jika tidak ada submenu.
+  nav: [
+    { label: "Home", url: "#", active: true, dropdown: [] },
+    { label: "People", url: "#", dropdown: [
+        { label: "Group Members", url: "#" },
+        { label: "Alumni", url: "#" }
+      ] },
+    { label: "Research", url: "#", dropdown: [
+        { label: "Energy Modeling", url: "#" },
+        { label: "Energy Policy", url: "#" }
+      ] },
+    { label: "Publication", url: "#", dropdown: [
+        { label: "Journal Articles", url: "#" },
+        { label: "Working Papers", url: "#" }
+      ] },
+    { label: "Teaching", url: "#", dropdown: [] },
+    { label: "Outreach", url: "#", dropdown: [
+        { label: "Media", url: "#" },
+        { label: "News", url: "#" }
+      ] },
+    { label: "Contact", url: "#", dropdown: [] },
+    { label: "中文", url: "#", dropdown: [] }
+  ],
+
+  // Slide foto carousel. Tambah/kurangi elemen sesuai kebutuhan.
+  slides: [
+    {
+      image: "https://images.unsplash.com/photo-1522071820081-009f0129c71c?w=1000&q=80",
+      caption: "Visiting Scholars Workshop, July 2017"
+    },
+    {
+      image: "https://images.unsplash.com/photo-1531482615713-2afd69097998?w=1000&q=80",
+      caption: "Group Photo 2018"
+    },
+    {
+      image: "https://images.unsplash.com/photo-1524178232363-1fb2b075b655?w=1000&q=80",
+      caption: "Annual Seminar 2019"
+    }
+  ],
+
+  autoplay: true,        // true / false
+  autoplaySpeed: 5000,   // dalam milidetik
+
+  // Kolom footer. Bisa tambah/kurangi kolom (footer.columns), tiap kolom punya heading + items.
+  footer: {
+    columns: [
+      {
+        heading: "About",
+        items: [
+          { type: "text-link", label: "Dr. Gang He", url: "#" },
+          { type: "text", label: "Assistant Professor of Energy Policy" },
+          { type: "text", label: "Stony Brook University" },
+          { type: "text", label: "" },
+          { type: "text", label: "Research interest:" },
+          { type: "text", label: "Energy, environment, and Sustainability" },
+          { type: "text", label: "- Energy system modeling" },
+          { type: "text", label: "- Energy and environment" },
+          { type: "text", label: "- Energy and climate" },
+          { type: "text", label: "- Energy economics" },
+          { type: "text", label: "- Energy policy" }
+        ]
+      },
+      {
+        heading: "Quick Links",
+        items: [
+          { type: "link", label: "Media", url: "#" },
+          { type: "link", label: "Misc", url: "#" },
+          { type: "link", label: "News", url: "#" },
+          { type: "link", label: "People", url: "#" },
+          { type: "link", label: "Presentation", url: "#" },
+          { type: "link", label: "Publication", url: "#" },
+          { type: "link", label: "Opportunities", url: "#" },
+          { type: "link", label: "Research", url: "#" },
+          { type: "link", label: "Seminar", url: "#" },
+          { type: "link", label: "Teaching", url: "#" },
+          { type: "link", label: "Views", url: "#" }
+        ]
+      },
+      {
+        heading: "Connect",
+        items: [
+          { type: "image-link", label: "Google Scholar", url: "#", image: "https://upload.wikimedia.org/wikipedia/commons/c/c7/Google_Scholar_logo.svg" },
+          { type: "badge", label: "ResearchGate", url: "#" }
+        ]
+      },
+      {
+        heading: "Contact",
+        items: [
+          { type: "text", label: "1420 Computer Science" },
+          { type: "text", label: "Stony Brook, NY 11794-4404" },
+          { type: "text", label: "" },
+          { type: "text", label: "Gang.He [at] stonybrook.edu" },
+          { type: "text", label: "+1 (631) 632-7689" },
+          { type: "text", label: "" },
+          { type: "link", label: "https://www.ganghe.net", url: "#" }
+        ]
+      }
+    ]
+  }
+};
+
+/* =========================================================================
+   AKHIR ZONA EDIT — jangan ubah kode di bawah ini
+   ========================================================================= */
+
+(function render(){
+  const cfg = SITE_CONFIG;
+
+  // Brand
+  document.getElementById('brandText').textContent = cfg.brand;
+
+  // Nav menu
+  const menuList = document.getElementById('menuList');
+  cfg.nav.forEach(item=>{
+    const li = document.createElement('li');
+    if(item.active) li.classList.add('active');
+    const hasDropdown = item.dropdown && item.dropdown.length>0;
+    li.innerHTML = `<a href="${item.url||'#'}">${item.label}${hasDropdown ? ' <span class="caret">&#9662;</span>' : ''}</a>`;
+    if(hasDropdown){
+      const dd = document.createElement('div');
+      dd.className='dropdown';
+      item.dropdown.forEach(sub=>{
+        const a = document.createElement('a');
+        a.href = sub.url || '#';
+        a.textContent = sub.label;
+        dd.appendChild(a);
+      });
+      li.appendChild(dd);
+    }
+    menuList.appendChild(li);
+  });
+
+  // Carousel
+  const track = document.getElementById('carouselTrack');
+  const dotsWrap = document.getElementById('carouselDots');
+  const captionEl = document.getElementById('carouselCaption');
+  let current = 0;
+
+  cfg.slides.forEach(slide=>{
+    const div = document.createElement('div');
+    div.className='carousel-slide';
+    div.innerHTML = `<img src="${slide.image}" alt="${slide.caption||''}">`;
+    track.appendChild(div);
+  });
+
+  cfg.slides.forEach((slide,i)=>{
+    const dot = document.createElement('button');
+    if(i===0) dot.classList.add('active');
+    dot.addEventListener('click',()=>goTo(i));
+    dotsWrap.appendChild(dot);
+  });
+
+  function update(){
+    track.style.transform = `translateX(-${current*100}%)`;
+    captionEl.textContent = cfg.slides[current].caption || '';
+    [...dotsWrap.children].forEach((d,i)=> d.classList.toggle('active', i===current));
+  }
+  function goTo(i){
+    current = (i+cfg.slides.length)%cfg.slides.length;
+    update();
+  }
+  document.getElementById('prevBtn').addEventListener('click',()=>goTo(current-1));
+  document.getElementById('nextBtn').addEventListener('click',()=>goTo(current+1));
+  update();
+
+  if(cfg.autoplay && cfg.slides.length>1){
+    setInterval(()=>goTo(current+1), cfg.autoplaySpeed||5000);
+  }
+
+  // Footer
+  const footerWrap = document.getElementById('footerColumns');
+  cfg.footer.columns.forEach(col=>{
+    const colDiv = document.createElement('div');
+    const h3 = document.createElement('h3');
+    h3.textContent = col.heading;
+    colDiv.appendChild(h3);
+
+    col.items.forEach(item=>{
+      if(item.type==='text'){
+        const p=document.createElement('p');
+        p.textContent = item.label;
+        colDiv.appendChild(p);
+      } else if(item.type==='text-link'){
+        const p=document.createElement('p');
+        const a=document.createElement('a');
+        a.href=item.url||'#';
+        a.style.display='inline';
+        a.textContent=item.label;
+        p.appendChild(a);
+        colDiv.appendChild(p);
+      } else if(item.type==='link'){
+        const a=document.createElement('a');
+        a.href=item.url||'#';
+        a.textContent=item.label;
+        colDiv.appendChild(a);
+      } else if(item.type==='image-link'){
+        const a=document.createElement('a');
+        a.href=item.url||'#';
+        const img=document.createElement('img');
+        img.src=item.image;
+        img.alt=item.label;
+        img.className='connect-logo';
+        a.appendChild(img);
+        colDiv.appendChild(a);
+      } else if(item.type==='badge'){
+        const a=document.createElement('a');
+        a.href=item.url||'#';
+        a.className='badge';
+        a.textContent=item.label;
+        colDiv.appendChild(a);
+      }
+    });
+
+    footerWrap.appendChild(colDiv);
+  });
+})();
+</script>
+</body>
+</html>
